@@ -3,3 +3,4 @@ allowBuilds:
 
 overrides:
   esbuild: ^0.28.2
+  css-what: 8.1.0

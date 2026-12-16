@@ -1,0 +1,31 @@
+name: Mantenimiento preventivo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 10 * * 2"
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "**/*.php"
+      - "**/package*.json"
+      - "pnpm-*.yaml"
+      - ".github/workflows/mantenimiento.yml"
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validar sintaxis PHP
+        run: git ls-files -z '*.php' | xargs -0 -r -n1 php -l
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@d9184bf108216479bc5a137cc391f4d7b14c870b # v6.1.0
+      - name: Revisar dependencias del archivo de bloqueo
+        run: pnpm audit --audit-level=moderate
