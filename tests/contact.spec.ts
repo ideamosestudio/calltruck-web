@@ -32,7 +32,7 @@ for (const succeeds of [true, false]) {
     await page
       .getByLabel('¿Qué necesitás resolver?')
       .fill('Prueba interceptada: no enviar.');
-    const submit = page.getByRole('button', { name: 'Enviar consulta' });
+    const submit = page.getByRole('button', { name: 'Enviar mensaje' });
     await submit.click();
     await expect(page.locator('.form-status')).toContainText(
       succeeds ? 'Tu consulta fue enviada' : 'No se pudo enviar',

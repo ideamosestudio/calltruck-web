@@ -755,6 +755,7 @@ p {
   resize: vertical;
 }
 .contact-form .button {
+  width: 100%;
   margin-top: 2rem;
 }
 .footer-nav {
