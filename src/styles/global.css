@@ -1429,7 +1429,7 @@ body:before {
   font-weight: 730;
   letter-spacing: 0.08em;
   line-height: 1.35;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--surface);
   border: 1px solid var(--edge);
   box-shadow:
