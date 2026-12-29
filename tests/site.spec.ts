@@ -50,19 +50,16 @@ for (const width of [320, 390, 1366]) {
   }
 }
 
-test('slider loads additional images only on demand', async ({ page }) => {
+test('hero rotates on desktop without visible slide controls', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
+  await expect(page.locator('[data-hero-slider] button')).toHaveCount(0);
   await expect(page.locator('.hero-slides > picture')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Ver imagen 3', exact: true }).click();
-  await expect(page.locator('[data-slide="2"]')).toHaveAttribute(
-    'aria-current',
-    'true',
-  );
-  await expect(page.locator('.hero-slides > picture')).toHaveCount(2);
-  await expect(page.locator('.hero-slide.is-active img')).toHaveJSProperty(
-    'complete',
-    true,
-  );
+  await expect(
+    page.locator('.hero-slides > picture:nth-child(2).is-active'),
+  ).toHaveCount(1, { timeout: 14000 });
 });
 
 test('touch devices keep hero autoplay paused and allow manual navigation', async ({
@@ -77,10 +74,7 @@ test('touch devices keep hero autoplay paused and allow manual navigation', asyn
   });
   const page = await context.newPage();
   await page.goto('./');
-  await expect(page.locator('[data-slider-toggle]')).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(page.locator('[data-hero-slider] button')).toHaveCount(0);
   await expect(page.locator('.hero-slides > picture')).toHaveCount(1);
   const mobileImage = page.locator('.hero-slide.is-active img');
   await expect(mobileImage).toHaveJSProperty('complete', true);
@@ -88,11 +82,22 @@ test('touch devices keep hero autoplay paused and allow manual navigation', asyn
     (image: HTMLImageElement) => image.naturalWidth,
   );
   expect(selectedWidth).toBeLessThanOrEqual(800);
-  await page.getByRole('button', { name: 'Ver imagen 2', exact: true }).click();
-  await expect(page.locator('[data-slide="1"]')).toHaveAttribute(
-    'aria-current',
-    'true',
-  );
+  const session = await context.newCDPSession(page);
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 315, y: 240 }],
+  });
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchMove',
+    touchPoints: [{ x: 105, y: 241 }],
+  });
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  });
+  await expect(
+    page.locator('.hero-slides > picture:nth-child(2).is-active'),
+  ).toHaveCount(1);
   await context.close();
 });
 

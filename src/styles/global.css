@@ -2749,82 +2749,9 @@ textarea:focus-visible {
 .hero--home:after {
   z-index: 1;
 }
-.hero-slider-controls {
-  position: absolute;
-  z-index: 4;
-  left: var(--pad);
-  bottom: 4.55rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-.hero-slider-dots {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.hero-slider-dots button,
-.hero-slider-toggle {
-  appearance: none;
-  border: 0;
-  color: white;
-  cursor: pointer;
-  background: rgba(14, 16, 15, 0.45);
-  backdrop-filter: blur(8px);
-}
-.hero-slider-dots button {
-  width: 42px;
-  height: 28px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-}
-.hero-slider-dots button span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.45);
-  transform-origin: left;
-  transition:
-    background 0.3s,
-    transform 0.45s var(--ease-expo);
-}
-.hero-slider-dots button:hover span,
-.hero-slider-dots button.is-active span {
-  background: var(--accent);
-  transform: scaleX(1.35);
-}
-.hero-slider-toggle {
-  width: 32px;
-  height: 28px;
-  font-family: ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: -0.08em;
-  transition:
-    background 0.3s,
-    color 0.3s;
-}
-.hero-slider-toggle:hover {
-  background: var(--accent);
-  color: var(--ink);
-}
-.hero-slider-dots button:focus-visible,
-.hero-slider-toggle:focus-visible {
-  outline-color: white;
-  outline-offset: 2px;
-}
-
 @media (max-width: 650px) {
   .hero-slide {
     object-position: 62% center;
-  }
-  .hero-slider-controls {
-    left: auto;
-    right: var(--pad);
-    bottom: 4.5rem;
-  }
-  .hero-slider-dots button {
-    width: 34px;
   }
 }
 
@@ -3119,12 +3046,6 @@ textarea:focus-visible {
 }
 
 @media (max-width: 650px) {
-  .hero-slider-dots {
-    gap: 0.12rem;
-  }
-  .hero-slider-dots button {
-    width: 27px;
-  }
   .report-grid,
   .warehouse-grid {
     display: flex;
@@ -4098,21 +4019,7 @@ html {
     gap: 1rem;
     line-height: 1.5;
   }
-  .hero-slider-dots {
-    gap: 0;
-  }
-  .hero-slider-dots button {
-    min-width: 44px;
-    min-height: 44px;
-  }
-  .hero-slider-toggle {
-    width: 44px;
-    height: 44px;
-    font-size: 0.85rem;
-  }
-  .hero-slider-controls {
-    gap: 0.5rem;
-  }
+
   .field label {
     font-size: 0.75rem;
     color: #c8cdc3;

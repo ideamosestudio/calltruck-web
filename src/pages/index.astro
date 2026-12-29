@@ -137,56 +137,6 @@ const metrics = [
         </a>
       </div>
     </div>
-    <div class="hero-slider-controls" aria-label="Imágenes de portada">
-      <div
-        class="hero-slider-dots"
-        role="group"
-        aria-label="Seleccionar imagen"
-      >
-        <button
-          class="is-active"
-          type="button"
-          data-slide="0"
-          aria-label="Ver imagen 1"
-          aria-current="true"
-        >
-          <span></span>
-        </button>
-        <button type="button" data-slide="1" aria-label="Ver imagen 2">
-          <span></span>
-        </button>
-        <button type="button" data-slide="2" aria-label="Ver imagen 3">
-          <span></span>
-        </button>
-        <button type="button" data-slide="3" aria-label="Ver imagen 4">
-          <span></span>
-        </button>
-        <button type="button" data-slide="4" aria-label="Ver imagen 5">
-          <span></span>
-        </button>
-      </div>
-      <button
-        class="hero-slider-toggle"
-        type="button"
-        data-slider-toggle
-        aria-label="Pausar slider"
-        aria-pressed="false"
-      >
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M7 5h3v14H7zM14 5h3v14h-3z" />
-        </svg>
-      </button>
-      <span class="sr-only" data-slider-status aria-live="polite">
-        Imagen 1 de 5
-      </span>
-    </div>
     <div class="hero-rail" aria-hidden="true">
       <span>COBERTURA NACIONAL</span>
       <i></i>
@@ -431,20 +381,17 @@ const metrics = [
     const slider = document.querySelector('[data-hero-slider]');
     if (slider) {
       const slides = [...slider.querySelector('.hero-slides').children];
-      const dots = [...slider.querySelectorAll('[data-slide]')];
-      const toggle = slider.querySelector('[data-slider-toggle]');
-      const status = slider.querySelector('[data-slider-status]');
       const reduceMotion = matchMedia(
         '(prefers-reduced-motion: reduce)',
       ).matches;
       let active = 0;
       // Avoid downloading a sequence of large photos on touch devices.
-      let paused = reduceMotion || matchMedia('(pointer: coarse)').matches;
+      const paused = reduceMotion || matchMedia('(pointer: coarse)').matches;
       let timer;
       let visible = true;
       let slideRequest = 0;
 
-      const showSlide = async (next, announce = true) => {
+      const showSlide = async (next) => {
         const request = ++slideRequest;
         const index = (next + slides.length) % slides.length;
         if (slides[index] instanceof HTMLTemplateElement) {
@@ -462,14 +409,6 @@ const metrics = [
         slides.forEach((slide, index) =>
           slide.classList.toggle('is-active', index === active),
         );
-        dots.forEach((dot, index) => {
-          dot.classList.toggle('is-active', index === active);
-          index === active
-            ? dot.setAttribute('aria-current', 'true')
-            : dot.removeAttribute('aria-current');
-        });
-        if (announce && status)
-          status.textContent = `Imagen ${active + 1} de ${slides.length}`;
       };
 
       const stop = () => {
@@ -479,56 +418,38 @@ const metrics = [
       const start = () => {
         stop();
         if (!paused && visible && !document.hidden)
-          timer = window.setInterval(() => showSlide(active + 1, false), 5500);
+          timer = window.setInterval(() => showSlide(active + 1), 5500);
       };
 
-      dots.forEach((dot) =>
-        dot.addEventListener('click', () => {
-          showSlide(Number(dot.dataset.slide));
-          start();
-        }),
+      let touch;
+      slider.addEventListener(
+        'touchstart',
+        (event) => {
+          touch = event.touches.length === 1 ? event.touches[0] : null;
+        },
+        { passive: true },
       );
-
-      const updateToggle = () => {
-        if (!toggle) return;
-        const symbol = document.createElementNS(
-          'http://www.w3.org/2000/svg',
-          'svg',
-        );
-        symbol.setAttribute('viewBox', '0 0 24 24');
-        symbol.setAttribute('width', '14');
-        symbol.setAttribute('height', '14');
-        symbol.setAttribute('fill', 'currentColor');
-        symbol.setAttribute('aria-hidden', 'true');
-        symbol.setAttribute('focusable', 'false');
-        const path = document.createElementNS(
-          'http://www.w3.org/2000/svg',
-          'path',
-        );
-        path.setAttribute(
-          'd',
-          paused ? 'M8 4v16l12-8z' : 'M7 5h3v14H7zM14 5h3v14h-3z',
-        );
-        symbol.append(path);
-        toggle.replaceChildren(symbol);
-        toggle.setAttribute(
-          'aria-label',
-          paused ? 'Reproducir slider' : 'Pausar slider',
-        );
-        toggle.setAttribute('aria-pressed', String(paused));
-      };
-
-      toggle?.addEventListener('click', () => {
-        paused = !paused;
-        updateToggle();
-        start();
-      });
+      slider.addEventListener(
+        'touchend',
+        (event) => {
+          if (!touch || event.touches.length) return;
+          const end = event.changedTouches[0];
+          const dx = end.clientX - touch.clientX;
+          const dy = end.clientY - touch.clientY;
+          touch = null;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy)) {
+            showSlide(active - Math.sign(dx));
+            start();
+          }
+        },
+        { passive: true },
+      );
       document.addEventListener('visibilitychange', start);
       new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         start();
       }).observe(slider);
-      updateToggle();
+
       start();
     }
   </script>
