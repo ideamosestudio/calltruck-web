@@ -7,6 +7,8 @@ import port from '../assets/images/editorial/actros-port-twilight.webp';
 import storage from '../assets/images/editorial/warehouse-interior.webp';
 import fleet from '../assets/images/editorial/calltruck-port-convoy.webp';
 import truck from '../assets/images/editorial/truck-calltruck-clean.webp';
+import { topics } from '../config/questions';
+import { readingUrl } from '../config/reading';
 import { site, pages } from '../config/site';
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -53,7 +55,7 @@ const graph = [
     '@type': 'Organization',
     '@id': organization,
     name: site.name,
-    legalName: 'Transporte y Logística Calltruck SRL',
+    legalName: site.legalName,
     foundingDate: '2006',
     url: site.url,
     logo: `${site.url}images/calltruck-logo.webp`,
@@ -71,6 +73,8 @@ const graph = [
       '@type': 'ContactPoint',
       telephone: site.phone,
       contactType: 'customer service',
+      email: site.email,
+      url: site.url + 'contacto/',
       availableLanguage: 'es',
       areaServed: 'AR',
     },
@@ -100,6 +104,16 @@ const graph = [
     isPartOf: { '@id': `${site.url}#website` },
     about: { '@id': organization },
     mainEntity: { '@id': entity },
+    ...(page.service
+      ? {
+          hasPart: topics['/' + page.path].map(([name, text]) => ({
+            '@type': 'Question',
+            name,
+            inLanguage: 'es-AR',
+            acceptedAnswer: { '@type': 'Answer', text },
+          })),
+        }
+      : {}),
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: socialUrl,
@@ -189,6 +203,18 @@ const graph = [
   type="text/plain"
   title="Información de Calltruck para asistentes"
   href={`${site.url}llms.txt`}
+/>
+<link
+  rel="alternate"
+  type="text/plain"
+  title={page.name + ' en texto'}
+  href={readingUrl(page)}
+/>
+<link
+  rel="alternate"
+  type="text/plain"
+  title="Información completa de Calltruck"
+  href={site.url + 'llms-full.txt'}
 />
 <script
   type="application/ld+json"

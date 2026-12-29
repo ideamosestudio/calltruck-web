@@ -1,5 +1,6 @@
 export const site = {
   name: 'Calltruck',
+  legalName: 'Transporte y Logística Calltruck SRL',
   url: 'https://calltruck.com.ar/',
   email: 'info@calltruck.com.ar',
   phone: '+54 11 3799-7864',
@@ -30,14 +31,14 @@ export const pages = [
     name: 'Transporte para particulares',
     service: 'Transporte de cargas para particulares',
     description:
-      'Consultas por traslados de carga según origen, destino y características.',
+      'Traslados de carga para particulares según origen, destino, fecha, peso y medidas de los bultos.',
   },
   {
     path: 'logistica-empresas/',
     name: 'Logística para empresas',
     service: 'Logística y distribución nacional para empresas',
     description:
-      'Transporte nacional, distribución y seguimiento operativo para empresas.',
+      'Transporte nacional de cargas generales y contenedores, distribución, logística inversa y seguimiento operativo para empresas.',
   },
   {
     path: 'almacenamiento-logistico/',

@@ -19,6 +19,9 @@ const files = await walk(root);
 const pages = files.filter((file) => file.endsWith('index.html'));
 const descriptions = new Set();
 const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
+const indexText = await readFile(path.join(root, 'llms.txt'), 'utf8');
+const fullText = await readFile(path.join(root, 'llms-full.txt'), 'utf8');
+assert(indexText.includes(origin + '/llms-full.txt'));
 const titles = new Set();
 const checked = new Set();
 for (const file of pages) {
@@ -66,8 +69,42 @@ for (const file of pages) {
     JSON.parse(json)['@graph'].some((item) => item['@type'] === 'Organization'),
   );
   const graph = JSON.parse(json)['@graph'];
+  const filename = (relative.slice(0, -1) || 'inicio') + '.txt';
+  const alternate = origin + '/lectura/' + filename;
+  const text = await readFile(path.join(root, 'lectura', filename), 'utf8');
+  assert(
+    html.includes('href="' + alternate + '"') && indexText.includes(alternate),
+  );
+  for (const doc of [text, fullText, indexText]) {
+    assert(doc.includes('(' + canonical + ')'), canonical);
+    for (const value of [
+      'info@calltruck.com.ar',
+      '+54 11 3799-7864',
+      '+54 11 3787-4158',
+      'La Santa María 728',
+    ]) {
+      assert(
+        doc.includes(value) && html.includes(value),
+        relative + ' ' + value,
+      );
+    }
+    assert(!/undefined|\[object Object\]/.test(doc));
+  }
   const web = graph.find((item) => item['@id'] === canonical + '#webpage');
   assert(web && graph.some((item) => item['@id'] === web.mainEntity['@id']));
+  if (graph.some((item) => item['@type'] === 'Service')) {
+    assert(web.hasPart.length === 3);
+    for (const question of web.hasPart) {
+      for (const value of [question.name, question.acceptedAnswer.text]) {
+        assert(
+          html.split('<body').at(-1).includes(value) &&
+            text.includes(value) &&
+            fullText.includes(value),
+          value,
+        );
+      }
+    }
+  }
   if (relative)
     assert.equal(
       graph
