@@ -1,8 +1,8 @@
 ---
 import HeroBackdrop from '../components/HeroBackdrop.astro';
 import SiteImage from '../components/SiteImage.astro';
-import ArrowIcon from '../components/ArrowIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceQuestions from '../components/ServiceQuestions.astro';
 import CTA from '../components/CTA.astro';
 const services = [
   [
@@ -39,8 +39,8 @@ const services = [
 ---
 
 <BaseLayout
-  title="Logística y transporte para empresas | Calltruck"
-  description="Transporte nacional, distribución, contenedores, cargas generales y operaciones logísticas para empresas. Consultá a Calltruck."
+  title="Logística para empresas y distribución nacional | Calltruck"
+  description="Transporte de cargas generales y contenedores, distribución nacional y logística inversa para empresas. Consultá por flota y seguimiento operativo."
 >
   <section class="hero hero--service hero--technical">
     <HeroBackdrop
@@ -70,10 +70,7 @@ const services = [
           target="_blank"
           rel="noreferrer"
         >
-          Solicitar una propuesta{' '}
-          <span>
-            <ArrowIcon />
-          </span>
+          Solicitar una propuesta
         </a>
       </div>
     </div>
@@ -108,7 +105,7 @@ const services = [
       <div class="section-head">
         <div>
           <span class="eyebrow">Servicios empresariales</span>
-          <h2>Soluciones que acompañan toda la operación.</h2>
+          <h2>Distribución nacional y transporte de cargas.</h2>
         </div>
       </div>
       <div class="capability-list">
@@ -199,13 +196,11 @@ const services = [
         target="_blank"
         rel="noreferrer"
       >
-        Consultar una operación{' '}
-        <span>
-          <ArrowIcon />
-        </span>
+        Consultar una operación
       </a>
     </div>
   </section>
+  <ServiceQuestions />
   <CTA
     title="Una solución logística empieza por entender tu negocio."
     text="Compartinos qué necesitás transportar, el tipo de carga y el recorrido. Hablemos de una propuesta para tu empresa."

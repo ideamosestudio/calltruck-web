@@ -82,7 +82,7 @@ const whatsapp =
           >
             {label}
             <span>
-              <ArrowIcon direction="chevron-down" />
+              <ArrowIcon />
             </span>
           </a>
           <div class="dropdown-panel">
@@ -105,9 +105,6 @@ const whatsapp =
                   <em>0{i + 1}</em>
                   <b>{name}</b>
                   <small>{meta}</small>
-                </span>
-                <span class="dropdown-arrow">
-                  <ArrowIcon />
                 </span>
               </a>
             ))}
@@ -134,7 +131,7 @@ const whatsapp =
         target="_blank"
         rel="noreferrer"
       >
-        Pedir presupuesto <ArrowIcon />
+        Pedir presupuesto
       </a>
       <a class="mobile-nav-email" href="mailto:info@calltruck.com.ar">
         info@calltruck.com.ar
@@ -143,9 +140,6 @@ const whatsapp =
     </div>
   </nav>
   <a class="header-cta" href={whatsapp} target="_blank" rel="noreferrer">
-    Pedir presupuesto{' '}
-    <span>
-      <ArrowIcon />
-    </span>
+    Pedir presupuesto
   </a>
 </header>

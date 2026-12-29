@@ -3,6 +3,7 @@ import HeroBackdrop from './HeroBackdrop.astro';
 import FleetGallery from './FleetGallery.astro';
 import ArrowIcon from './ArrowIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceQuestions from '../components/ServiceQuestions.astro';
 import CTA from './CTA.astro';
 const {
   metaTitle,
@@ -38,9 +39,6 @@ const wa = `https://wa.me/541137874158?text=${encodeURIComponent(message)}`;
       <div class="hero-actions">
         <a class="button" href={wa} target="_blank" rel="noreferrer">
           {heroCTA}
-          <span>
-            <ArrowIcon />
-          </span>
         </a>
       </div>
     </div>
@@ -67,7 +65,7 @@ const wa = `https://wa.me/541137874158?text=${encodeURIComponent(message)}`;
       </ol>
       <div class="transfer-action">
         <a class="button button--dark" href={`${Astro.url.pathname}#consulta`}>
-          Consultar mi traslado <ArrowIcon direction="down" />
+          Consultar mi traslado <ArrowIcon />
         </a>
       </div>
     </div>
@@ -88,6 +86,7 @@ const wa = `https://wa.me/541137874158?text=${encodeURIComponent(message)}`;
       <FleetGallery />
     </div>
   </section>
+  <ServiceQuestions />
   <CTA
     title={finalTitle}
     text={finalText}

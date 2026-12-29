@@ -1,0 +1,121 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+const topics: Record<string, string[][]> = {
+  '/transporte-particulares/': [
+    [
+      '¿Qué datos necesito para cotizar un traslado?',
+      'Indicá las localidades de retiro y entrega, la fecha estimada y qué vas a transportar. Si hay varios bultos, detallá las medidas y el peso aproximado de cada uno.',
+    ],
+    [
+      '¿Qué pasa si no hay un muelle de carga?',
+      'Avisanos si la carga se retira o entrega a nivel de calle. Podemos evaluar una unidad con pala hidráulica según el peso, las medidas y el acceso al lugar.',
+    ],
+    [
+      '¿Cómo sé si hay un vehículo disponible?',
+      'Compartí la fecha y el recorrido antes de coordinar el retiro. El equipo revisa qué unidad se adapta a la carga y confirma la disponibilidad.',
+    ],
+  ],
+  '/logistica-empresas/': [
+    [
+      '¿Puedo consultar por una ruta de distribución recurrente?',
+      'Sí. Detallá desde dónde sale la mercadería, las zonas de entrega, la frecuencia y el volumen por viaje. Incluí los horarios de recepción si los destinos tienen turnos.',
+    ],
+    [
+      '¿Cuántos pallets entran en un chasis?',
+      'La flota incluye chasis de 8 a 14 pallets. Para elegir la unidad también evaluamos el peso total, las dimensiones de los pallets y las condiciones de descarga.',
+    ],
+    [
+      '¿Trabajan con contenedores y cargas IMO?',
+      'Calltruck realiza transporte de contenedores y evalúa operaciones IMO. El alcance se confirma para cada caso según el tipo de carga y el recorrido.',
+    ],
+  ],
+  '/almacenamiento-logistico/': [
+    [
+      '¿Dónde está el depósito?',
+      'Está en La Santa María 728, Paso del Rey, partido de Moreno, provincia de Buenos Aires, cerca del Acceso Oeste y del Camino del Buen Ayre.',
+    ],
+    [
+      '¿Cómo consulto por espacio disponible?',
+      'El depósito tiene más de 1.000 m². Para evaluar disponibilidad, indicá qué mercadería querés guardar, cuánto espacio ocupa, cuándo ingresaría y por cuánto tiempo.',
+    ],
+    [
+      '¿Puedo coordinar entregas desde el depósito?',
+      'Sí. Podemos combinar almacenamiento y distribución. Para planificar las salidas, compartí los destinos, la frecuencia de despacho y el volumen por entrega.',
+    ],
+  ],
+};
+const questions = topics[Astro.url.pathname];
+---
+
+{questions && (
+  <section class="section questions">
+    <div class="section-inner section-head">
+      <div>
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Antes de cotizar</h2>
+        <a href="/soluciones/">Ver todos los servicios</a>
+      </div>
+      <div>
+        {questions.map(([q, a]) => (
+          <details>
+            <summary>
+              {q}
+              <ArrowIcon />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .questions .section-head {
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+    margin-bottom: 0;
+  }
+  .questions a {
+    display: inline-block;
+    margin-top: 24px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  details {
+    border-top: 1px solid #b6b6ae;
+  }
+  details:last-child {
+    border-bottom: 1px solid #b6b6ae;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    flex: none;
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  summary {
+    display: flex;
+    list-style: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 22px 0;
+    line-height: 1.5;
+  }
+  details p {
+    padding-bottom: 22px;
+    line-height: 1.65;
+    color: #404540;
+  }
+  @media (max-width: 800px) {
+    .questions .section-head {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

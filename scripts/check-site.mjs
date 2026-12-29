@@ -17,6 +17,8 @@ const walk = async (dir) =>
   ).flat();
 const files = await walk(root);
 const pages = files.filter((file) => file.endsWith('index.html'));
+const descriptions = new Set();
+const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
 const titles = new Set();
 const checked = new Set();
 for (const file of pages) {
@@ -46,12 +48,33 @@ for (const file of pages) {
     /name="description" content="[^"]+"/.test(html),
     `${relative}: description`,
   );
+  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+  assert(!descriptions.has(description), relative + ' duplicate description');
+  descriptions.add(description);
+  assert(
+    sitemap.includes('<loc>' + canonical + '</loc>'),
+    relative + ' sitemap',
+  );
+  const preview = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert(preview && new URL(preview).origin === origin);
+  await access(path.join(root, new URL(preview).pathname));
+  assert(html.includes('property="og:url" content="' + canonical + '"'));
   const json = html.match(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
   )?.[1];
   assert(
     JSON.parse(json)['@graph'].some((item) => item['@type'] === 'Organization'),
   );
+  const graph = JSON.parse(json)['@graph'];
+  const web = graph.find((item) => item['@id'] === canonical + '#webpage');
+  assert(web && graph.some((item) => item['@id'] === web.mainEntity['@id']));
+  if (relative)
+    assert.equal(
+      graph
+        .find((item) => item['@id'] === web.breadcrumb['@id'])
+        .itemListElement.at(-1).item,
+      canonical,
+    );
   assert(
     !/http:\/\//.test(html.replaceAll('http://www.w3.org/2000/svg', '')),
     `${relative}: no insecure URLs`,

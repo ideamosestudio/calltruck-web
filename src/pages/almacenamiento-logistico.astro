@@ -4,14 +4,15 @@ import SiteImage from '../components/SiteImage.astro';
 import TechnicalIcon from '../components/TechnicalIcon.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceQuestions from '../components/ServiceQuestions.astro';
 import CTA from '../components/CTA.astro';
 const wa =
   'https://wa.me/541137874158?text=Hola%2C%20quiero%20consultar%20por%20almacenamiento';
 ---
 
 <BaseLayout
-  title="Depósito y almacenamiento logístico | Calltruck"
-  description="Más de 1.000 m² de almacenamiento en Paso del Rey, con acceso a Acceso Oeste y Buen Ayre. Consultá por nuestro depósito."
+  title="Depósito y almacenamiento en Paso del Rey | Calltruck"
+  description="Más de 1.000 m² de depósito en Paso del Rey, Moreno, cerca del Acceso Oeste y del Camino del Buen Ayre. Consultá por almacenamiento y distribución."
 >
   <section class="hero hero--service hero--structured">
     <HeroBackdrop
@@ -35,10 +36,7 @@ const wa =
       </p>
       <div class="hero-actions">
         <a class="button" href={wa} target="_blank" rel="noreferrer">
-          Consultar por almacenamiento{' '}
-          <span>
-            <ArrowIcon />
-          </span>
+          Consultar por almacenamiento
         </a>
       </div>
     </div>
@@ -62,7 +60,7 @@ const wa =
           distribución de tu mercadería.
         </p>
         <a class="button button--dark" href={Astro.url.pathname + '#consulta'}>
-          Consultar disponibilidad <ArrowIcon direction="down" />
+          Consultar disponibilidad <ArrowIcon />
         </a>
       </article>
     </div>
@@ -95,7 +93,7 @@ const wa =
           target="_blank"
           rel="noreferrer"
         >
-          Ver ubicación <ArrowIcon />
+          Ver ubicación
         </a>
       </article>
       <article class="warehouse-fact">
@@ -112,7 +110,7 @@ const wa =
     <div class="section-inner access-grid">
       <div>
         <span class="eyebrow">Conectividad estratégica</span>
-        <h2>Cerca de los accesos que mueven tu operación.</h2>
+        <h2>Depósito en Paso del Rey, Moreno.</h2>
         <p>
           La ubicación en Paso del Rey facilita la conexión con Acceso Oeste y
           Camino del Buen Ayre para integrar almacenamiento y distribución.
@@ -216,10 +214,7 @@ const wa =
         guardar y cómo es tu operación.
       </p>
       <a class="button button--dark" href={wa} target="_blank" rel="noreferrer">
-        Consultar disponibilidad{' '}
-        <span>
-          <ArrowIcon />
-        </span>
+        Consultar disponibilidad
       </a>
     </div>
     <div class="split-media">
@@ -231,6 +226,7 @@ const wa =
       <span class="image-tag">Almacenamiento + distribución</span>
     </div>
   </section>
+  <ServiceQuestions />
   <CTA
     title="¿Necesitás espacio para tu mercadería?"
     text="Escribinos para conversar sobre las características y necesidades de almacenamiento de tu operación."

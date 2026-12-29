@@ -11,8 +11,8 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 <BaseLayout
   showContactForm={false}
   compactFooter={true}
-  title="Contacto y presupuestos | Calltruck"
-  description="Consultá a Calltruck por transporte particular, logística empresarial o almacenamiento. Contactanos por teléfono, email o WhatsApp."
+  title="Contacto y presupuestos de transporte | Calltruck"
+  description="Pedí una cotización de transporte, distribución o almacenamiento por WhatsApp, teléfono o formulario. Encontrá nuestra dirección en Paso del Rey, Moreno."
 >
   <section class="hero hero--service hero--contact">
     <HeroBackdrop
@@ -38,7 +38,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
         <a class="button" href={`${Astro.url.pathname}#consulta`}>
           Enviar una consulta{' '}
           <span>
-            <ArrowIcon direction="down" />
+            <ArrowIcon />
           </span>
         </a>
         <a
@@ -47,10 +47,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           target="_blank"
           rel="noreferrer"
         >
-          Abrir WhatsApp{' '}
-          <span>
-            <ArrowIcon />
-          </span>
+          Abrir WhatsApp
         </a>
       </div>
     </div>
@@ -74,7 +71,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
             Paso del Rey, Moreno
           </p>
           <a class="text-link" href={mapLink} target="_blank" rel="noreferrer">
-            Cómo llegar <ArrowIcon />
+            Cómo llegar
           </a>
         </div>
       </div>

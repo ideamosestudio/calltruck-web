@@ -1435,18 +1435,12 @@ body:before {
   text-transform: none;
   letter-spacing: 0.02em;
 }
-.dropdown-arrow {
-  font-size: 1rem;
-  color: var(--accent);
-  transition: transform 0.35s;
-}
+
 .dropdown-service:hover .dropdown-thumb img {
   filter: none;
   transform: scale(1.06);
 }
-.dropdown-service:hover .dropdown-arrow {
-  transform: translate(3px, -3px);
-}
+
 .header-cta,
 .button {
   position: relative;
@@ -1496,10 +1490,8 @@ body:before {
 .text-link b {
   transition: transform 0.35s var(--ease-expo);
 }
-.button:hover > span,
-.header-cta:hover > span,
-.text-link:hover b {
-  transform: translate(3px, -3px);
+.button:hover > span:has(.arrow-icon) {
+  transform: translateY(3px);
 }
 .hero {
   background-position: center calc(50% + var(--scroll-y));
@@ -1954,9 +1946,7 @@ body:before {
   .dropdown-copy b {
     font-size: 1rem;
   }
-  .dropdown-arrow {
-    display: block;
-  }
+
   .site-nav > a:before,
   .nav-dropdown > a:before {
     display: none;
@@ -3607,12 +3597,7 @@ textarea:focus-visible {
   font-weight: 700;
   color: #17130e;
 }
-.floating-wa__arrow {
-  width: 19px;
-  height: 19px;
-  margin-left: 5px;
-  flex-shrink: 0;
-}
+
 .floating-wa:hover {
   background: color-mix(in srgb, var(--accent) 85%, white);
   transform: translateY(-2px);
@@ -3645,11 +3630,6 @@ textarea:focus-visible {
   }
   .floating-wa__copy b {
     font-size: 12px;
-  }
-  .floating-wa__arrow {
-    width: 17px;
-    height: 17px;
-    margin-left: 2px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3691,10 +3671,7 @@ main > .contact-panel:last-child {
   width: 18px;
   height: 18px;
 }
-.footer-talk__arrow .arrow-icon {
-  width: 21px;
-  height: 21px;
-}
+
 .footer-contact > a .arrow-icon {
   margin-left: 0.25em;
 }
@@ -3871,9 +3848,7 @@ main > .contact-panel:last-child {
     max-width 0.25s,
     margin 0.25s;
 }
-.floating-wa .floating-wa__arrow {
-  display: none;
-}
+
 .floating-wa:focus-visible {
   width: 270px;
   gap: 0;
@@ -4049,7 +4024,7 @@ main > .contact-panel:last-child {
   }
   .site-nav .dropdown-panel .dropdown-service {
     display: grid;
-    grid-template-columns: 24px 1fr 18px;
+    grid-template-columns: 24px 1fr;
     gap: 0.6rem;
     padding: 0.65rem 0.3rem;
     min-height: 44px;
@@ -4072,9 +4047,7 @@ main > .contact-panel:last-child {
     font-style: normal;
     color: var(--accent);
   }
-  .site-nav .dropdown-arrow {
-    color: var(--accent);
-  }
+
   .site-nav .dropdown-service:hover {
     background: #1b2119;
   }

@@ -28,20 +28,23 @@ export const pages = [
   {
     path: 'transporte-particulares/',
     name: 'Transporte para particulares',
+    service: 'Transporte de cargas para particulares',
     description:
       'Consultas por traslados de carga según origen, destino y características.',
   },
   {
     path: 'logistica-empresas/',
     name: 'Logística para empresas',
+    service: 'Logística y distribución nacional para empresas',
     description:
       'Transporte nacional, distribución y seguimiento operativo para empresas.',
   },
   {
     path: 'almacenamiento-logistico/',
     name: 'Almacenamiento logístico',
+    service: 'Almacenamiento de mercadería en Paso del Rey',
     description:
-      'Más de 1.000 m² de depósito en Paso del Rey, con acceso a Acceso Oeste y Camino del Buen Ayre.',
+      'Más de 1.000 m² de depósito en Paso del Rey, cerca del Acceso Oeste y Camino del Buen Ayre.',
   },
   {
     path: 'contacto/',

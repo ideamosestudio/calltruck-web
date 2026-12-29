@@ -1,7 +1,6 @@
 ---
 import HeroBackdrop from '../components/HeroBackdrop.astro';
 import SiteImage from '../components/SiteImage.astro';
-import ArrowIcon from '../components/ArrowIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTA from '../components/CTA.astro';
 const services = [
@@ -39,8 +38,8 @@ const capabilities = [
 ---
 
 <BaseLayout
-  title="Soluciones de transporte y logística | Calltruck"
-  description="Explorá los servicios de Calltruck: transporte para particulares, logística para empresas y almacenamiento en Paso del Rey."
+  title="Servicios de transporte, logística y depósito | Calltruck"
+  description="Elegí entre un traslado particular, distribución para tu empresa o almacenamiento de mercadería en Paso del Rey. Conocé la flota y pedí presupuesto."
 >
   <section class="hero hero--service">
     <HeroBackdrop
@@ -91,12 +90,7 @@ const capabilities = [
             <span class="card-no">{no} / SERVICIO</span>
             <h3>{title}</h3>
             <p>{text}</p>
-            <span class="text-link">
-              Conocer solución{' '}
-              <b>
-                <ArrowIcon />
-              </b>
-            </span>
+            <span class="text-link">Conocer solución</span>
           </a>
         ))}
       </div>

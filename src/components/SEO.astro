@@ -1,9 +1,32 @@
 ---
 import { getImage } from 'astro:assets';
-import socialSource from '../assets/images/editorial/hero-slide-02.webp';
+import home from '../assets/images/editorial/hero-slide-02.webp';
+import history from '../assets/images/editorial/historia-transporte-calloni.png';
+import van from '../assets/images/editorial/van-warehouse.webp';
+import port from '../assets/images/editorial/actros-port-twilight.webp';
+import storage from '../assets/images/editorial/warehouse-interior.webp';
+import fleet from '../assets/images/editorial/calltruck-port-convoy.webp';
+import truck from '../assets/images/editorial/truck-calltruck-clean.webp';
 import { site, pages } from '../config/site';
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const page = pages.find((p) => canonical === site.url + p.path)!;
+const previews: Record<string, [ImageMetadata, string]> = {
+  '': [home, 'Transporte de cargas de Calltruck'],
+  'la-empresa/': [history, 'Luis junto al vehículo de Transporte Calloni'],
+  'transporte-particulares/': [
+    van,
+    'Utilitario para traslados de carga en el depósito',
+  ],
+  'logistica-empresas/': [port, 'Camión con contenedor en la zona portuaria'],
+  'almacenamiento-logistico/': [
+    storage,
+    'Interior del depósito de Calltruck en Paso del Rey',
+  ],
+  'soluciones/': [fleet, 'Flota de Calltruck en la zona portuaria'],
+  'contacto/': [truck, 'Camión de Calltruck'],
+};
+const [socialSource, alt] = previews[page.path];
 const socialImage = await getImage({
   src: socialSource,
   width: 1200,
@@ -13,7 +36,17 @@ const socialImage = await getImage({
   quality: 80,
 });
 const socialUrl = new URL(socialImage.src, Astro.site).href;
-const page = pages.find((page) => canonical === `${site.url}${page.path}`);
+const crumbs = [
+  pages[0],
+  ...(page.service ? [pages.find((p) => p.path === 'soluciones/')!] : []),
+  page,
+];
+const collection = page.path === 'soluciones/';
+const entity = page.service
+  ? canonical + '#service'
+  : collection
+    ? canonical + '#services'
+    : site.url + '#organization';
 const organization = `${site.url}#organization`;
 const graph = [
   {
@@ -56,7 +89,9 @@ const graph = [
         ? 'AboutPage'
         : page?.path === 'contacto/'
           ? 'ContactPage'
-          : 'WebPage',
+          : collection
+            ? 'CollectionPage'
+            : 'WebPage',
     '@id': `${canonical}#webpage`,
     url: canonical,
     name: title,
@@ -64,43 +99,59 @@ const graph = [
     inLanguage: 'es-AR',
     isPartOf: { '@id': `${site.url}#website` },
     about: { '@id': organization },
+    mainEntity: { '@id': entity },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: socialUrl,
+      width: 1200,
+      height: 630,
+      caption: alt,
+    },
+    ...(page.path ? { breadcrumb: { '@id': canonical + '#breadcrumb' } } : {}),
   },
   ...(page?.path
     ? [
         {
           '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Inicio',
-              item: site.url,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: page.name,
-              item: canonical,
-            },
-          ],
+          '@id': canonical + '#breadcrumb',
+          itemListElement: crumbs.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: p.name,
+            item: site.url + p.path,
+          })),
         },
       ]
     : []),
-  ...([
-    'transporte-particulares/',
-    'logistica-empresas/',
-    'almacenamiento-logistico/',
-  ].includes(page?.path ?? '')
+  ...(collection
+    ? [
+        {
+          '@type': 'ItemList',
+          '@id': entity,
+          itemListElement: pages
+            .filter((p) => p.service)
+            .map((p, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: p.service,
+              url: site.url + p.path,
+            })),
+        },
+      ]
+    : []),
+  ...(page.service
     ? [
         {
           '@type': 'Service',
           '@id': `${canonical}#service`,
-          name: page!.name,
-          description: page!.description,
+          name: page.service,
+          serviceType: page.service,
+          image: socialUrl,
+          description,
           url: canonical,
           provider: { '@id': organization },
           areaServed:
-            page!.path === 'almacenamiento-logistico/'
+            page.path === 'almacenamiento-logistico/'
               ? 'Paso del Rey, Buenos Aires, Argentina'
               : 'Argentina',
         },
@@ -121,12 +172,18 @@ const graph = [
 <meta property="og:image" content={socialUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Transporte y logística Calltruck" />
+<meta property="og:image:alt" content={alt} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialUrl} />
-<link rel="sitemap" href={`${site.url}sitemap-index.xml`} />
+<meta name="twitter:image:alt" content={alt} />
+<meta property="og:image:type" content="image/jpeg" />
+<link
+  rel="sitemap"
+  type="application/xml"
+  href={`${site.url}sitemap-index.xml`}
+/>
 <link
   rel="alternate"
   type="text/plain"

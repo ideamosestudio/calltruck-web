@@ -30,9 +30,6 @@ const services = [
         </div>
         <a class="footer-talk" href={whatsapp} target="_blank" rel="noreferrer">
           <span>Hablemos de tu operación</span>
-          <span class="footer-talk__arrow" aria-hidden="true">
-            <ArrowIcon />
-          </span>
         </a>
       </div>
     )}
@@ -65,10 +62,7 @@ const services = [
               alt=""
               aria-hidden="true"
             />
-            Instagram{' '}
-            <span aria-hidden="true">
-              <ArrowIcon />
-            </span>
+            Instagram
           </a>
           <a
             href="https://www.linkedin.com/search/results/companies/?keywords=Transporte%20y%20logistica%20Calltruck%20SRL"
@@ -83,10 +77,7 @@ const services = [
               alt=""
               aria-hidden="true"
             />
-            LinkedIn{' '}
-            <span aria-hidden="true">
-              <ArrowIcon />
-            </span>
+            LinkedIn
           </a>
         </div>
       </div>
@@ -101,7 +92,7 @@ const services = [
             data-footer-toggle
           >
             Explorá
-            <ArrowIcon direction="chevron-down" />
+            <ArrowIcon />
           </button>
         </h2>
         <div class="footer-nav-links" id="footer-explore">
@@ -121,7 +112,7 @@ const services = [
             data-footer-toggle
           >
             Soluciones
-            <ArrowIcon direction="chevron-down" />
+            <ArrowIcon />
           </button>
         </h2>
         <div class="footer-nav-links" id="footer-services">
@@ -138,10 +129,7 @@ const services = [
             <span>+54 11 3799-7864</span>
           </a>
           <a href={whatsapp} target="_blank" rel="noreferrer">
-            Escribinos por WhatsApp{' '}
-            <span aria-hidden="true">
-              <ArrowIcon />
-            </span>
+            Escribinos por WhatsApp
           </a>
           <a class="footer-email" href="mailto:info@calltruck.com.ar">
             info@calltruck.com.ar
@@ -168,9 +156,6 @@ const services = [
               <br />
               Paso del Rey, Moreno
             </span>
-            <span aria-hidden="true">
-              <ArrowIcon />
-            </span>
           </a>
         </div>
       )}
@@ -194,9 +179,6 @@ const services = [
           height="213"
           loading="lazy"
         />
-        <span class="footer-credit-arrow" aria-hidden="true">
-          <ArrowIcon />
-        </span>
       </a>
     </div>
   </div>
@@ -259,27 +241,7 @@ const services = [
     font-size: 0.9rem;
     font-weight: 500;
   }
-  .footer-talk__arrow {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    border-radius: 50%;
-    font-size: 1.3rem;
-    transition:
-      background 0.25s,
-      color 0.25s,
-      border-color 0.25s,
-      transform 0.25s;
-  }
-  .footer-talk:hover .footer-talk__arrow {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #111;
-    transform: rotate(45deg);
-  }
+
   .footer-directory {
     display: grid;
     grid-template-columns: 1.15fr 0.55fr 0.85fr 1.15fr;
@@ -440,10 +402,7 @@ const services = [
     height: auto;
     flex-shrink: 0;
   }
-  .footer-credit-arrow {
-    color: var(--accent);
-    font-size: 1rem;
-  }
+
   .footer-credit:hover {
     color: white;
   }
@@ -520,11 +479,7 @@ const services = [
       width: 100%;
       font-size: 0.85rem;
     }
-    .footer-talk__arrow {
-      width: 48px;
-      height: 48px;
-      font-size: 1.4rem;
-    }
+
     .footer-directory {
       grid-template-columns: 0.8fr 1.2fr;
       gap: 2rem 1.5rem;
@@ -582,12 +537,8 @@ const services = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .footer-talk__arrow,
     .footer-column > a {
       transition: none;
-    }
-    .footer-talk:hover .footer-talk__arrow {
-      transform: none;
     }
   }
 
