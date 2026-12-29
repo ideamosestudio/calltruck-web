@@ -90,7 +90,7 @@ const whatsapp =
               <span>SOLUCIONES</span>
               <small>Elegí el punto de partida</small>
             </div>
-            {services.map(([name, url, image, meta], i) => (
+            {services.map(([name, url, image, meta]) => (
               <a class="dropdown-service" href={url}>
                 <span class="dropdown-thumb">
                   <SiteImage
@@ -102,7 +102,6 @@ const whatsapp =
                   />
                 </span>
                 <span class="dropdown-copy">
-                  <em>0{i + 1}</em>
                   <b>{name}</b>
                   <small>{meta}</small>
                 </span>

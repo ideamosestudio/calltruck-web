@@ -6,32 +6,26 @@ import ServiceQuestions from '../components/ServiceQuestions.astro';
 import CTA from '../components/CTA.astro';
 const services = [
   [
-    '01',
     'Transporte nacional',
     'Cobertura para cargas y recorridos de corta, media y larga distancia.',
   ],
   [
-    '02',
     'Distribución',
     'Recursos de transporte y logística para operaciones de distribución.',
   ],
   [
-    '03',
     'Contenedores y cargas generales',
     'Operaciones vinculadas con contenedores y distintos tipos de cargas.',
   ],
   [
-    '04',
     'Logística inversa',
     'Soluciones para los flujos de retorno dentro de una operación logística.',
   ],
   [
-    '05',
     'Comercio exterior y aduana',
     'Operaciones vinculadas con importación, exportación y servicio aduanero (ATA).',
   ],
   [
-    '06',
     'Operaciones IMO',
     'Capacidad declarada por la empresa. Las categorías y el alcance se confirman en cada consulta.',
   ],
@@ -78,7 +72,7 @@ const services = [
   <section class="section reveal">
     <div class="section-inner editorial editorial--visual">
       <div class="editorial-media">
-        <aside>01 / Propuesta de valor</aside>
+        <aside>Propuesta de valor</aside>
         <figure>
           <SiteImage
             src="images/editorial/calltruck-port-convoy.webp"
@@ -109,9 +103,8 @@ const services = [
         </div>
       </div>
       <div class="capability-list">
-        {services.map(([no, title, text]) => (
+        {services.map(([title, text]) => (
           <div class="capability">
-            <span>{no}</span>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
@@ -155,7 +148,7 @@ const services = [
         alt="Semirremolque dentro de una nave logística"
         loading="lazy"
       />
-      <figcaption>01 / Semirremolques</figcaption>
+      <figcaption>Semirremolques</figcaption>
     </figure>
     <figure>
       <SiteImage
@@ -163,7 +156,7 @@ const services = [
         alt="Unidad para transporte de contenedores"
         loading="lazy"
       />
-      <figcaption>02 / Contenedores</figcaption>
+      <figcaption>Contenedores</figcaption>
     </figure>
     <figure>
       <SiteImage
@@ -171,7 +164,7 @@ const services = [
         alt="Unidad para distribución urbana"
         loading="lazy"
       />
-      <figcaption>03 / Distribución</figcaption>
+      <figcaption>Distribución</figcaption>
     </figure>
   </section>
   <section class="split split--wide-media reveal">

@@ -5,21 +5,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTA from '../components/CTA.astro';
 const services = [
   [
-    '01',
     'Transporte para vos',
     'Un traslado puntual también necesita una solución clara. Contanos qué necesitás transportar y te orientamos para avanzar.',
     'transporte-particulares/',
     'images/editorial/truck-urban-white.webp',
   ],
   [
-    '02',
     'Logística para empresas',
     'Transporte nacional, distribución, contenedores y cargas generales, con recursos adaptados a cada empresa.',
     'logistica-empresas/',
     'images/editorial/truck-calltruck-clean.webp',
   ],
   [
-    '03',
     'Almacenamiento logístico',
     'Infraestructura para almacenar y acompañar la distribución de mercaderías desde Paso del Rey.',
     'almacenamiento-logistico/',
@@ -47,7 +44,7 @@ const capabilities = [
       gradient="linear-gradient(90deg,rgba(10,12,11,.96),rgba(10,12,11,.67) 48%,rgba(10,12,11,.1))"
     />
     <div class="hero-grid"></div>
-    <span class="hero-index">SOLUCIONES · 01—03</span>
+    <span class="hero-index">SOLUCIONES</span>
     <div class="hero-content">
       <span class="eyebrow">Nuestros servicios</span>
       <h1>
@@ -76,7 +73,7 @@ const capabilities = [
         </p>
       </div>
       <div class="services-grid">
-        {services.map(([no, title, text, url, image]) => (
+        {services.map(([title, text, url, image]) => (
           <a class="service-card" href={url}>
             <span class="service-card__visual">
               <SiteImage
@@ -87,7 +84,6 @@ const capabilities = [
                 loading="lazy"
               />
             </span>
-            <span class="card-no">{no} / SERVICIO</span>
             <h3>{title}</h3>
             <p>{text}</p>
             <span class="text-link">Conocer solución</span>
@@ -109,9 +105,8 @@ const capabilities = [
         </p>
       </div>
       <div class="capability-list">
-        {capabilities.map((item, i) => (
+        {capabilities.map((item) => (
           <div class="capability">
-            <span>0{i + 1}</span>
             <h3>{item}</h3>
             <p>
               Recursos y coordinación adaptados a las características de cada

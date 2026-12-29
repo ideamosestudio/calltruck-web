@@ -415,12 +415,7 @@ p {
 .service-card:hover p {
   color: #bdbfba;
 }
-.service-card .card-no {
-  font-family: 'Barlow Condensed';
-  font-size: 0.75rem;
-  color: var(--accent);
-  letter-spacing: 0.14em;
-}
+
 .service-card h3 {
   margin-top: auto;
   margin-bottom: 1.25rem;
@@ -588,7 +583,7 @@ p {
 }
 .capability {
   display: grid;
-  grid-template-columns: 70px 0.8fr 1.2fr;
+  grid-template-columns: 0.8fr 1.2fr;
   gap: 2rem;
   padding: 2rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
@@ -599,11 +594,7 @@ p {
   padding-left: 1rem;
   background: rgba(255, 255, 255, 0.025);
 }
-.capability > span {
-  color: var(--accent);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-}
+
 .capability h3 {
   font-size: 2rem;
 }
@@ -974,11 +965,9 @@ p {
     gap: 1rem;
   }
   .capability {
-    grid-template-columns: 38px 1fr;
+    grid-template-columns: 1fr;
   }
-  .capability p {
-    grid-column: 2;
-  }
+
   .check-grid {
     grid-template-columns: 1fr;
   }
@@ -1098,12 +1087,7 @@ p {
   font-weight: 700;
   letter-spacing: 0.03em;
 }
-.fleet-shot figcaption span {
-  font-family: Inter, sans-serif;
-  font-size: 0.65rem;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-}
+
 .fleet-gallery--compact {
   grid-template-columns: 1.25fr 0.75fr 1fr;
   grid-auto-rows: 230px;
@@ -1394,7 +1378,7 @@ body:before {
   color: #747770;
 }
 .dropdown-panel .dropdown-service {
-  grid-template-columns: 126px 1fr auto;
+  grid-template-columns: 126px 1fr;
   gap: 1.2rem;
   padding: 0.65rem;
   border-bottom: 1px solid var(--line);
@@ -1416,13 +1400,11 @@ body:before {
 }
 .dropdown-copy {
   display: grid;
-  grid-template-columns: 34px 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 0.15rem 0.7rem;
 }
-.dropdown-copy em {
-  grid-row: 1/3;
-}
+
 .dropdown-copy b {
   font-size: 1.3rem;
   line-height: 1;
@@ -1599,8 +1581,6 @@ body:before {
   writing-mode: vertical-rl;
 }
 .eyebrow,
-.card-no,
-.capability > span,
 .stat span,
 .image-tag {
   font-family: ui-monospace, monospace;
@@ -1934,15 +1914,13 @@ body:before {
     display: none;
   }
   .dropdown-panel .dropdown-service {
-    grid-template-columns: 34px 1fr auto;
+    grid-template-columns: 1fr;
     padding: 0.7rem 1rem;
   }
   .dropdown-copy {
     display: contents;
   }
-  .dropdown-copy em {
-    display: block;
-  }
+
   .dropdown-copy b {
     font-size: 1rem;
   }
@@ -2234,26 +2212,18 @@ textarea:focus-visible {
   background: var(--paper-2);
 }
 .service-card__visual {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  top: 0;
-  width: 44%;
+  position: relative;
+  margin: -2rem -2rem 1.6rem;
+  flex: none;
   height: 150px;
   overflow: hidden;
-  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
-  opacity: 0.72;
+  opacity: 0.88;
   transition:
     width 0.65s var(--ease-expo),
     height 0.65s var(--ease-expo),
     opacity 0.4s;
 }
-.service-card__visual:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--paper-2), transparent 60%);
-}
+
 .service-card__visual img {
   width: 100%;
   height: 100%;
@@ -2264,19 +2234,13 @@ textarea:focus-visible {
     transform 0.75s var(--ease-expo);
 }
 .service-card:hover .service-card__visual {
-  width: 44%;
-  height: 150px;
   opacity: 1;
 }
 .service-card:hover .service-card__visual img {
   filter: grayscale(0);
   transform: scale(1.055);
 }
-.service-card .card-no {
-  position: relative;
-  z-index: 1;
-  min-height: 160px;
-}
+
 .service-card h3 {
   font-size: clamp(2.25rem, 3vw, 3.35rem);
   max-width: 100%;
@@ -2425,7 +2389,7 @@ textarea:focus-visible {
 }
 .fleet-shot figcaption {
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 0.8rem;
   justify-content: initial;
 }
@@ -2441,7 +2405,7 @@ textarea:focus-visible {
 }
 
 .capability {
-  grid-template-columns: 60px minmax(230px, 0.8fr) minmax(280px, 1.2fr);
+  grid-template-columns: minmax(230px, 0.8fr) minmax(280px, 1.2fr);
   min-height: 118px;
   align-items: center;
 }
@@ -2549,7 +2513,7 @@ textarea:focus-visible {
     min-height: 340px;
   }
   .capability {
-    grid-template-columns: 52px 0.9fr 1.1fr;
+    grid-template-columns: 0.9fr 1.1fr;
   }
 }
 @media (max-width: 650px) {
@@ -2602,13 +2566,11 @@ textarea:focus-visible {
   .service-card h3 {
     max-width: 92%;
   }
-  .service-card .card-no {
-    min-height: 120px;
-  }
+
   .service-card__visual,
   .service-card:hover .service-card__visual {
-    width: 48%;
-    height: 110px;
+    margin: -1.5rem -1.5rem 1.5rem;
+    height: 125px;
   }
   .metrics-grid {
     border-left: 0;
@@ -2628,15 +2590,13 @@ textarea:focus-visible {
     font-size: var(--fs-h2);
   }
   .capability {
-    grid-template-columns: 34px 1fr;
+    grid-template-columns: 1fr;
     gap: 1rem;
     align-items: start;
   }
-  .capability p {
-    grid-column: 2;
-  }
+
   .fleet-shot figcaption {
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 1fr;
   }
   .fleet-shot figcaption small {
     display: none;
@@ -2928,7 +2888,7 @@ textarea:focus-visible {
   right: 1.2rem;
   bottom: 1rem;
   display: grid;
-  grid-template-columns: 34px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: end;
   gap: 0.8rem;
   color: white;
@@ -2937,13 +2897,7 @@ textarea:focus-visible {
   font-size: 1.2rem;
   letter-spacing: 0.025em;
 }
-.report-shot figcaption span {
-  color: var(--accent);
-  font:
-    600 0.62rem ui-monospace,
-    monospace;
-  letter-spacing: 0.12em;
-}
+
 .report-shot figcaption small {
   font:
     500 0.56rem ui-monospace,
@@ -3191,7 +3145,7 @@ textarea:focus-visible {
     scroll-snap-align: start;
   }
   .report-shot figcaption {
-    grid-template-columns: 30px 1fr;
+    grid-template-columns: 1fr;
   }
   .report-shot figcaption small {
     display: none;
@@ -4024,7 +3978,7 @@ main > .contact-panel:last-child {
   }
   .site-nav .dropdown-panel .dropdown-service {
     display: grid;
-    grid-template-columns: 24px 1fr;
+    grid-template-columns: 1fr;
     gap: 0.6rem;
     padding: 0.65rem 0.3rem;
     min-height: 44px;
@@ -4041,11 +3995,6 @@ main > .contact-panel:last-child {
   }
   .site-nav .dropdown-copy b {
     font: inherit;
-  }
-  .site-nav .dropdown-copy em {
-    font-size: 0.63rem;
-    font-style: normal;
-    color: var(--accent);
   }
 
   .site-nav .dropdown-service:hover {

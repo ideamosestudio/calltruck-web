@@ -30,6 +30,10 @@ for (const file of pages) {
     !/[←-⇿➔➜➝➞▶◀]/u.test(html),
     `${file}: controls use vector icons, not text arrows`,
   );
+  assert(
+    !/>\s*0[1-9](?:\s*<|\s*\/|—)/u.test(html),
+    file + ' decorative numbering',
+  );
   const relative = path
     .relative(root, file)
     .replaceAll('\\', '/')

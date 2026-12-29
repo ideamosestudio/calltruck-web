@@ -8,7 +8,6 @@ import FleetGallery from '../components/FleetGallery.astro';
 import TechnicalIcon from '../components/TechnicalIcon.astro';
 const services = [
   [
-    '01',
     'Transporte para vos',
     '¿Necesitás trasladar una carga? Contanos qué necesitás mover y a dónde. Te ayudamos a encontrar una solución para tu traslado.',
     'Consultar por un traslado',
@@ -16,7 +15,6 @@ const services = [
     'images/editorial/truck-urban-white.webp',
   ],
   [
-    '02',
     'Logística para empresas',
     'Transporte nacional, distribución y operaciones logísticas para acompañar el movimiento de tu negocio.',
     'Ver soluciones para empresas',
@@ -24,7 +22,6 @@ const services = [
     'images/editorial/truck-calltruck-clean.webp',
   ],
   [
-    '03',
     'Almacenamiento logístico',
     'Más de 1.000 m² de depósito en Paso del Rey, con ubicación estratégica y conexión a las principales vías de acceso.',
     'Conocer el depósito',
@@ -108,7 +105,7 @@ const metrics = [
       </template>
     </div>
     <div class="hero-grid"></div>
-    <span class="hero-index">ARGENTINA · 34°36′S</span>
+    <span class="hero-index">ARGENTINA</span>
     <div class="hero-content">
       <span class="eyebrow">Transporte · Logística · Almacenamiento</span>
       <h1 class="hero-title">
@@ -218,7 +215,7 @@ const metrics = [
         </p>
       </div>
       <div class="services-grid">
-        {services.map(([no, title, text, label, url, image]) => (
+        {services.map(([title, text, label, url, image]) => (
           <a class="service-card" href={url}>
             <span class="service-card__visual">
               <SiteImage
@@ -229,7 +226,6 @@ const metrics = [
                 loading="lazy"
               />
             </span>
-            <span class="card-no">{no} / SOLUCIÓN</span>
             <h3>{title}</h3>
             <p>{text}</p>
             <span class="text-link">{label}</span>
@@ -290,7 +286,6 @@ const metrics = [
             loading="lazy"
           />
           <figcaption>
-            <span>01</span>
             <strong>Semirremolques</strong>
             <small>Larga distancia</small>
           </figcaption>
@@ -302,7 +297,6 @@ const metrics = [
             loading="lazy"
           />
           <figcaption>
-            <span>02</span>
             <strong>Contenedores</strong>
             <small>Equipos especiales</small>
           </figcaption>
@@ -314,7 +308,6 @@ const metrics = [
             loading="lazy"
           />
           <figcaption>
-            <span>03</span>
             <strong>Distribución</strong>
             <small>Carga general</small>
           </figcaption>
@@ -326,7 +319,6 @@ const metrics = [
             loading="lazy"
           />
           <figcaption>
-            <span>04</span>
             <strong>Equipamiento</strong>
             <small>Plataforma hidráulica</small>
           </figcaption>
@@ -338,7 +330,6 @@ const metrics = [
             loading="lazy"
           />
           <figcaption>
-            <span>05</span>
             <strong>Depósito</strong>
             <small>Paso del Rey</small>
           </figcaption>
